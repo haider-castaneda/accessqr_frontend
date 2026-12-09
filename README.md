@@ -131,4 +131,4 @@ así no queda nada abierto en un computador prestado.
 ## Autores
 
 Edison Alejandro López Mojica y Haider Santiago Castañeda Contreras.
-Ficha 3410645 — Tecnico en Análisis y Desarrollo de Software.
+Ficha 3410645 — Tecnico en Programacion de Software.
