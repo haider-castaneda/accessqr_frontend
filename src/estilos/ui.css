@@ -1001,3 +1001,47 @@ select.aq-campo {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: none; }
 }
+
+/* Autorizacion de tratamiento de datos */
+.aq-autorizacion {
+  margin: 20px 0 8px;
+  padding: 14px 16px;
+  background: var(--aq-primario-claro);
+  border: 1px solid var(--aq-borde);
+  border-radius: var(--aq-radio);
+}
+ 
+.aq-check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--aq-texto);
+}
+ 
+.aq-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--aq-primario);
+  cursor: pointer;
+}
+ 
+.aq-politica { margin-top: 10px; }
+ 
+.aq-politica summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aq-primario);
+}
+ 
+.aq-politica p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--aq-texto-suave);
+}
