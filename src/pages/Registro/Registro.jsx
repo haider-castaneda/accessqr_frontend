@@ -13,18 +13,25 @@ function Registro() {
     tipo_usuario: '',
     contrasena: '',
     confirmar_contrasena: '',
+    autoriza_datos: false,
   })
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value })
+  const handleChange = (e) => {
+    const { name, type, value, checked } = e.target
+    setFormData({ ...formData, [name]: type === 'checkbox' ? checked : value })
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
     if (formData.contrasena !== formData.confirmar_contrasena) {
       setError('Las contraseñas no coinciden')
+      return
+    }
+    if (!formData.autoriza_datos) {
+      setError('Debes autorizar el tratamiento de tus datos personales')
       return
     }
     setCargando(true)
@@ -158,6 +165,43 @@ function Registro() {
                 />
               </div>
             </div>
+            
+            <div className="aq-campo-grupo aq-autorizacion">
+              <label className="aq-check">
+                <input
+                  type="checkbox"
+                  name="autoriza_datos"
+                  checked={formData.autoriza_datos}
+                  onChange={handleChange}
+                  required
+                />
+                <span>
+                  Autorizo el tratamiento de mis datos personales conforme a la
+                  Ley 1581 de 2012.
+                </span>
+              </label>
+ 
+              <details className="aq-politica">
+                <summary>Leer la política de tratamiento de datos</summary>
+                <p>
+                  El Equipo de Desarrollo de AccessQR, responsable del
+                  tratamiento, recolecta tu nombre, tipo y número de documento,
+                  teléfono y tipo de vinculación con la única finalidad de
+                  controlar y registrar tu ingreso y salida de las instalaciones.
+                </p>
+                <p>
+                  Tus datos no se comparten con terceros ni se usan para ningún
+                  otro fin. Se conservan mientras dure tu vinculación con el centro.
+                </p>
+                <p>
+                  Conforme al artículo 15 de la Constitución Política y a la Ley
+                  1581 de 2012, puedes conocer, actualizar, rectificar y suprimir
+                  tus datos, y revocar esta autorización, solicitándolo a la
+                  administración del centro.
+                </p>
+              </details>
+            </div>
+
 
             <button
               type="submit"
